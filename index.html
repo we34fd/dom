@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Práctica DOM</title>
+
+  <!-- ===== Paso 1 del Reto 2: Clase CSS para el modo oscuro ===== -->
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 640px;
+      margin: 2rem auto;
+      padding: 1rem;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .tema-oscuro {
+      background-color: #333;
+      color: white;
+    }
+
+    .seccion {
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    button {
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      border-radius: 6px;
+      border: 1px solid #888;
+      background: #f5f5f5;
+    }
+
+    input {
+      padding: 0.5rem;
+      border-radius: 6px;
+      border: 1px solid #888;
+    }
+
+    ul { padding-left: 1.25rem; }
+  </style>
+</head>
+<body>
+
+  <h1>Práctica DOM</h1>
+
+  <!-- ===== RETO 1: El Botón Mágico ===== -->
+  <section class="seccion">
+    <h2>1. El Botón Mágico</h2>
+    <button id="btn-magico">Tocame</button>
+    <p id="mensaje"></p>
+  </section>
+
+  <!-- ===== RETO 2: Modo Oscuro ===== -->
+  <section class="seccion">
+    <h2>2. Modo Oscuro</h2>
+    <button id="btn-tema">Cambiar tema</button>
+  </section>
+
+  <!-- ===== RETO 3: Lista Dinámica ===== -->
+  <section class="seccion">
+    <h2>3. Lista Dinámica</h2>
+    <input id="tarea" type="text" placeholder="Escribí una tarea">
+    <button id="btn-agregar">Agregar</button>
+    <ul id="lista"></ul>
+  </section>
+
+  <!-- ===== Toda la lógica JS al final del body ===== -->
+  <script>
+    // ============================================
+    // RETO 1: El Botón Mágico
+    // ============================================
+    // Paso 3: Capturamos los elementos por su id
+    const boton = document.getElementById('btn-magico');
+    const parrafo = document.getElementById('mensaje');
+
+    // Paso 4 y 5: Evento click que cambia el texto del párrafo
+    boton.addEventListener('click', function () {
+      parrafo.textContent = '¡Hola, DOM!';
+    });
+
+
+    // ============================================
+    // RETO 2: Modo Oscuro
+    // ============================================
+    // Paso 3: Seleccionamos el botón y el body
+    const btnTema = document.getElementById('btn-tema');
+    const cuerpo = document.body;
+
+    // Paso 4: toggle() agrega la clase si no está, y la saca si ya está
+    btnTema.addEventListener('click', function () {
+      cuerpo.classList.toggle('tema-oscuro');
+    });
+
+
+    // ============================================
+    // RETO 3: Lista Dinámica
+    // ============================================
+    // Paso 2: Seleccionamos los tres elementos
+    const input = document.getElementById('tarea');
+    const btnAgregar = document.getElementById('btn-agregar');
+    const lista = document.getElementById('lista');
+
+    btnAgregar.addEventListener('click', function () {
+      // Pequeño extra: no agregar si el input está vacío
+      if (input.value.trim() === '') return;
+
+      // Paso 3: Creamos un <li> nuevo
+      const nuevoLi = document.createElement('li');
+
+      // Paso 4: Le ponemos el texto del input
+      nuevoLi.textContent = input.value;
+
+      // Paso 5: Lo insertamos al final de la lista
+      lista.appendChild(nuevoLi);
+
+      // Extra: limpiamos el input para la próxima tarea
+      input.value = '';
+    });
+  </script>
+</body>
+</html>
